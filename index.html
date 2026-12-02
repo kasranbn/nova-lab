@@ -35,17 +35,22 @@
         </div>
       </div>
 
-      <!-- وضعیت زنده صحنه سه‌بعدی -->
-      <div class="scene-status" id="scene-status">
-        <span class="status-dot"></span>
-        <span id="scene-mode-label">حالت: کاوش آزاد</span>
+      <div class="header-actions">
+        <!-- وضعیت زنده صحنه سه‌بعدی -->
+        <div class="scene-status" id="scene-status">
+          <span class="status-dot"></span>
+          <span id="scene-mode-label">حالت: در حال بارگذاری</span>
+        </div>
+
+        <!-- دکمه کنترل صدای سینث‌سایز شده -->
+        <button id="toggle-sound-btn" class="ghost-btn" type="button" aria-pressed="true">
+          🔊 صدا: روشن
+        </button>
       </div>
     </header>
 
     <!-- نوار ناوبری ماژول‌ها (به صورت پویا از app.js پر می‌شود) -->
-    <nav class="module-nav" id="module-nav" aria-label="انتخاب ماژول">
-      <!-- دکمه‌های هر ماژول به صورت خودکار اینجا رندر می‌شوند -->
-    </nav>
+    <nav class="module-nav" id="module-nav" aria-label="انتخاب ماژول"></nav>
 
     <!-- جایگاه اصلی رندر شدن ماژول فعال -->
     <main class="stage-wrapper">
@@ -66,7 +71,7 @@
   <!-- بارگذاری کتابخانه Three.js از CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <!-- ماژول‌های برنامه (ES Modules برای توسعه تمیز و مستقل) -->
+  <!-- ماژول‌های برنامه -->
   <script type="module" src="app.js"></script>
 </body>
 </html>
