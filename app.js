@@ -5,9 +5,10 @@ import { moodModule } from './modules/mood.js';
 import { breatheModule } from './modules/breathe.js';
 import { sparkModule } from './modules/spark.js';
 import { questModule } from './modules/quest.js';
+import { arenaModule } from './modules/arena.js';
 
 const STORAGE_KEY = 'nova_lab_active_module';
-const modules = [decisionModule, moodModule, breatheModule, sparkModule, questModule];
+const modules = [decisionModule, moodModule, breatheModule, sparkModule, questModule, arenaModule];
 
 const navEl = document.getElementById('module-nav');
 const stageEl = document.getElementById('module-stage');
