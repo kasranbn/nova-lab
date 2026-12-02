@@ -5,13 +5,24 @@ import { moodModule } from './modules/mood.js';
 import { breatheModule } from './modules/breathe.js';
 import { sparkModule } from './modules/spark.js';
 import { questModule } from './modules/quest.js';
-import { arenaModule } from './modules/arena.js';
+import { wheelModule } from './modules/wheel.js';
 
 const STORAGE_KEY = 'nova_lab_active_module';
-const modules = [decisionModule, moodModule, breatheModule, sparkModule, questModule, arenaModule];
+const modules = [decisionModule, moodModule, breatheModule, sparkModule, questModule, wheelModule];
+
+const freshItems = [
+  { badge: 'جدید', title: 'چرخ گردونه انتخاب', text: 'گزینه‌های خودت رو بزن و برنده رو انتخاب کن.', targetId: 'wheel' },
+  { badge: 'پیشنهاد', title: 'جرقه ایده و چالش', text: 'یک تلنگر سریع و خلاقانه برای همین لحظه.', targetId: 'spark' },
+  { badge: 'آرامش', title: 'اتاقک مکث و ریتم', text: 'یک چرخه نفس عمیق ۴ ثانیه‌ای با گوی نوری.', targetId: 'breathe' },
+  { badge: 'ماموریت', title: 'کد مأموریت لحظه', text: 'یک مأموریت کوتاه و فانتزی با کد اختصاصی.', targetId: 'quest' }
+];
+
+const customColors = [0x7c5cff, 0x00e5ff, 0xf59e0b, 0xec4899, 0x22c55e];
+let colorIdx = 0;
 
 const navEl = document.getElementById('module-nav');
 const stageEl = document.getElementById('module-stage');
+const drawerEl = document.getElementById('quick-drawer');
 const soundBtn = document.getElementById('toggle-sound-btn');
 
 function renderNav(activeId) {
@@ -33,13 +44,82 @@ function loadModule(id) {
   try {
     localStorage.setItem(STORAGE_KEY, mod.id);
   } catch {
-    // نادیده گرفتن خطای احتمالی دسترسی محدود مرورگر
+    // نادیده گرفتن محدودیت مرورگر
   }
   renderNav(mod.id);
   setSceneMood({ colorHex: mod.color, label: mod.title });
   stageEl.innerHTML = '';
   mod.render(stageEl);
 }
+
+function openGalleryDrawer() {
+  if (!drawerEl.hidden) {
+    drawerEl.hidden = true;
+    drawerEl.innerHTML = '';
+    return;
+  }
+
+  drawerEl.hidden = false;
+  drawerEl.innerHTML = `
+    <div class="drawer-header">
+      <strong>موارد جدید و ابزارهای آزمایشگاه</strong>
+      <button type="button" class="ghost-btn" id="close-drawer-btn">بستن</button>
+    </div>
+    <div class="gallery-grid">
+      ${freshItems
+        .map(
+          (item) => `
+        <button type="button" class="gallery-card" data-jump="${item.targetId}">
+          <span class="gallery-tag">${item.badge}</span>
+          <strong>${item.title}</strong>
+          <small>${item.text}</small>
+        </button>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+
+  drawerEl.querySelector('#close-drawer-btn').onclick = () => {
+    playClickSound();
+    drawerEl.hidden = true;
+  };
+
+  drawerEl.querySelectorAll('[data-jump]').forEach((card) => {
+    card.onclick = () => {
+      playClickSound();
+      loadModule(card.dataset.jump);
+      drawerEl.hidden = true;
+    };
+  });
+}
+
+document.getElementById('top-toolbar').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  playClickSound();
+
+  const action = btn.dataset.action;
+  if (action === 'new-random') {
+    const randomMod = modules[Math.floor(Math.random() * modules.length)];
+    loadModule(randomMod.id);
+  } else if (action === 'gallery') {
+    openGalleryDrawer();
+  } else if (action === 'customize') {
+    colorIdx = (colorIdx + 1) % customColors.length;
+    setSceneMood({ colorHex: customColors[colorIdx], label: 'رنگ سفارشی' });
+  } else if (action === 'share') {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      btn.textContent = '✓ کپی شد';
+      setTimeout(() => {
+        btn.textContent = '↗ اشتراک‌گذاری';
+      }, 1800);
+    } catch {
+      // نادیده گرفتن خطا
+    }
+  }
+});
 
 // افکت Tilt سه‌بعدی روی کارت اصلی
 stageEl.addEventListener('mousemove', (e) => {
