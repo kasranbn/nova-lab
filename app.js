@@ -2,8 +2,9 @@ import { initScene, setSceneMood, toggleMotion } from './scene3d.js';
 import { decisionModule } from './modules/decision.js';
 import { moodModule } from './modules/mood.js';
 import { breatheModule } from './modules/breathe.js';
+import { sparkModule } from './modules/spark.js';
 
-const modules = [decisionModule, moodModule, breatheModule];
+const modules = [decisionModule, moodModule, breatheModule, sparkModule];
 
 const navEl = document.getElementById('module-nav');
 const stageEl = document.getElementById('module-stage');
