@@ -1,0 +1,47 @@
+import { initScene, setSceneMood, toggleMotion } from './scene3d.js';
+import { decisionModule } from './modules/decision.js';
+import { moodModule } from './modules/mood.js';
+import { breatheModule } from './modules/breathe.js';
+
+const modules = [decisionModule, moodModule, breatheModule];
+
+const navEl = document.getElementById('module-nav');
+const stageEl = document.getElementById('module-stage');
+
+function renderNav(activeId) {
+  navEl.innerHTML = '';
+  modules.forEach((mod) => {
+    const btn = document.createElement('button');
+    btn.className = `nav-btn ${mod.id === activeId ? 'active' : ''}`;
+    btn.textContent = `${mod.icon} ${mod.title}`;
+    btn.onclick = () => loadModule(mod.id);
+    navEl.appendChild(btn);
+  });
+}
+
+function loadModule(id) {
+  const mod = modules.find((m) => m.id === id) || modules[0];
+  renderNav(mod.id);
+  setSceneMood({ colorHex: mod.color, label: mod.title });
+  stageEl.innerHTML = '';
+  mod.render(stageEl);
+}
+
+// افکت Tilt سه‌بعدی روی کارت اصلی
+stageEl.addEventListener('mousemove', (e) => {
+  const rect = stageEl.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+  stageEl.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+});
+
+stageEl.addEventListener('mouseleave', () => {
+  stageEl.style.transform = 'rotateY(0deg) rotateX(0deg)';
+});
+
+document.getElementById('toggle-motion-btn').addEventListener('click', () => {
+  toggleMotion();
+});
+
+initScene();
+loadModule(modules[0].id);
