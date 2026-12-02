@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نُوا لب | آزمایشگاه فانتزی لحظه‌ها و انتخاب‌ها</title>
 
-  <!-- فونت استاندارد فارسی وزیرمتن -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,19 +12,14 @@
     rel="stylesheet"
   />
 
-  <!-- استایل اصلی -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- پس‌زمینه زنده سه‌بعدی (Three.js) -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- لایه هاله نوری ظریف روی پس‌زمینه -->
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- پوسته اصلی رابط کاربری -->
   <div class="app-shell">
-    <!-- هدر مینیمال و برندینگ -->
+    <!-- نوار ابزار بالای صفحه شبیه Toolbar ابزارهای مدرن -->
     <header class="top-bar">
       <div class="brand">
         <span class="brand-orb"></span>
@@ -35,21 +29,30 @@
         </div>
       </div>
 
+      <!-- منوی سریع بالای صفحه برای انتخاب بخش‌ها و موارد جدید -->
+      <div class="top-toolbar" id="top-toolbar" role="toolbar" aria-label="نوار ابزار سریع">
+        <button type="button" class="tool-action-btn" data-action="new-random">✦ مورد تصادفی</button>
+        <button type="button" class="tool-action-btn" data-action="gallery">◈ موارد جدید</button>
+        <button type="button" class="tool-action-btn" data-action="customize">◐ تغییر رنگ</button>
+        <button type="button" class="tool-action-btn" data-action="share">↗ اشتراک‌گذاری</button>
+      </div>
+
       <div class="header-actions">
-        <!-- وضعیت زنده صحنه سه‌بعدی -->
         <div class="scene-status" id="scene-status">
           <span class="status-dot"></span>
           <span id="scene-mode-label">حالت: در حال بارگذاری</span>
         </div>
 
-        <!-- دکمه کنترل صدای سینث‌سایز شده -->
         <button id="toggle-sound-btn" class="ghost-btn" type="button" aria-pressed="true">
           🔊 صدا: روشن
         </button>
       </div>
     </header>
 
-    <!-- نوار ناوبری ماژول‌ها (به صورت پویا از app.js پر می‌شود) -->
+    <!-- پنل کشویی موارد جدید / گالری وقتی کاربر از نوار بالا انتخاب کند -->
+    <section class="quick-drawer" id="quick-drawer" hidden aria-live="polite"></section>
+
+    <!-- نوار ناوبری ماژول‌ها -->
     <nav class="module-nav" id="module-nav" aria-label="انتخاب ماژول"></nav>
 
     <!-- جایگاه اصلی رندر شدن ماژول فعال -->
@@ -68,10 +71,7 @@
     </footer>
   </div>
 
-  <!-- بارگذاری کتابخانه Three.js از CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- ماژول‌های برنامه -->
   <script type="module" src="app.js"></script>
 </body>
 </html>
