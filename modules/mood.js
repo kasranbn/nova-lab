@@ -1,3 +1,5 @@
+import { playPulseSound } from '../sound.js';
+
 const moods = [
   {
     title: 'فرکانس تمرکز عمیق',
@@ -45,6 +47,7 @@ export const moodModule = {
     container.querySelector('#get-mood-btn').onclick = () => {
       const m = moods[Math.floor(Math.random() * moods.length)];
       lastMoodText = `${m.title} — ${m.tip}`;
+      playPulseSound();
       out.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:6px;">
           <span style="font-size:0.78rem;color:#00e5ff;letter-spacing:0.5px;">${m.vibe}</span>
